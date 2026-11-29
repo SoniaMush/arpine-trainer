@@ -77,7 +77,7 @@ function renderChapter() {
   app.innerHTML = `<h1>Глава ${chapter.number}. ${escapeHtml(chapter.title)}</h1><p class="intro">Ответь своими словами и раскрой образец для сверки.</p>
     <nav class="paragraphs" aria-label="Параграфы">${chapter.sections.map(section => `<a href="#paragraph-${section.id}">§ ${section.id}. ${escapeHtml(section.title)}</a>`).join('')}</nav>
     <a class="button primary" href="${new URL(`trainer.html?chapter=${chapter.number}`, root)}">Тренировать главу</a>
-    ${chapter.sections.map(section => `<section class="panel" id="paragraph-${section.id}"><h2>§ ${section.id}. ${escapeHtml(section.title)}</h2><ol class="questions">${chapter.questions.filter(question => question.section === section.id).map(question => `<li id="${question.id}"><span class="tag">${typeLabels[question.type]}</span><h3>${escapeHtml(question.prompt)}</h3><details><summary>Показать образец ответа</summary><p>${escapeHtml(question.answer)}</p><p class="source">${source(question)}</p></details></li>`).join('')}</ol></section>`).join('')}`;
+    ${chapter.sections.map(section => `<section class="panel" id="paragraph-${section.id}"><h2>§ ${section.id}. ${escapeHtml(section.title)}</h2><ol class="questions">${chapter.questions.filter(question => question.section === section.id).map(question => `<li id="${question.id}"><span class="tag">${typeLabels[question.type]}${question.topic ? ' · ' + escapeHtml(question.topic) : ''}</span><h3>${escapeHtml(question.prompt)}</h3><details><summary>Показать образец ответа</summary><p>${escapeHtml(question.answer)}</p><p class="source">${source(question)}</p></details></li>`).join('')}</ol></section>`).join('')}`;
 }
 
 function renderMenu() {
@@ -121,7 +121,7 @@ function renderCard() {
   const question = session.questions[session.index];
   app.innerHTML = `<article class="panel card"><div class="topline"><p>Вопрос ${session.index + 1} из ${session.questions.length}</p><button id="menu" class="secondary">К выбору вопросов</button></div>
     <progress value="${session.index}" max="${session.questions.length}" aria-label="Пройдено вопросов"></progress>
-    <p class="tag">Глава ${question.chapter} · § ${question.section} · ${typeLabels[question.type]}</p><h1 id="question" tabindex="-1">${escapeHtml(question.prompt)}</h1>
+    <p class="tag">Глава ${question.chapter} · § ${question.section} · ${typeLabels[question.type]}${question.topic ? ' · ' + escapeHtml(question.topic) : ''}</p><h1 id="question" tabindex="-1">${escapeHtml(question.prompt)}</h1>
     <button id="reveal" class="primary">Сверить ответ</button><div id="answer" hidden><section class="answer"><h2 tabindex="-1" id="model">Образец ответа</h2><p>${escapeHtml(question.answer)}</p><p class="source">${source(question)}</p></section>
     <p>Что удалось вспомнить?</p><div class="actions">${Object.entries(labels).map(([value, label]) => `<button class="rating ${value === 'full' ? 'primary' : 'secondary'}" data-rating="${value}">${label}</button>`).join('')}</div></div></article>`;
   document.querySelector('#menu').addEventListener('click', renderMenu);
