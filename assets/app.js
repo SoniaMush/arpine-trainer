@@ -1,6 +1,6 @@
 import { labels, validateProgress, mergeRatings, loadProgress, saveProgress, exportProgress, subscribeProgress } from './progress.js';
 
-const chapterFiles = ['chapter-01', 'chapter-02', 'chapter-03', 'chapter-04'];
+const chapterFiles = ['chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-06', 'chapter-07'];
 const root = new URL('../', import.meta.url);
 const app = document.querySelector('#app');
 const status = document.querySelector('#status');
