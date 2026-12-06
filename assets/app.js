@@ -70,7 +70,7 @@ function renderHome() {
     <p>Выбери главу для чтения вопросов или перейди к тренировке.</p>
     ${chapters.map(item => `<a class="chapter-link" href="${new URL(`chapters/${item.id}.html`, root)}"><span>Глава ${item.number}</span><strong>${escapeHtml(item.title)}</strong><small>${item.questions.length} вопросов</small></a>`).join('')}
     <a class="button primary" href="${new URL('trainer.html', root)}">Открыть тренажер</a>
-    <p class="muted">Доступны главы 1 и 2. Остальные главы добавим после проверки.</p></section>`;
+    <p class="muted">Выбери главу для изучения.</p></section>`;
 }
 
 function renderChapter() {
